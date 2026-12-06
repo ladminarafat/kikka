@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Arafat Bgmi Studio | Animated ASCII Portrait</title>
+  <meta name="description" content="Arafat Bgmi Studio is a personal creative studio. An animated portrait made of glowing ASCII characters, running entirely in your browser." />
+  <meta name="author" content="Arafat Bgmi" />
+  <meta name="theme-color" content="#050506" />
+  <meta property="og:title" content="Arafat Bgmi Studio" />
+  <meta property="og:description" content="A living portrait made of glowing ASCII characters, by Arafat Bgmi." />
+  <meta property="og:type" content="website" />
+  <link rel="author" href="https://www.facebook.com/profile.php?id=61594453285694" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050506'/%3E%3Ctext x='32' y='44' font-family='Courier New,monospace' font-size='38' font-weight='700' text-anchor='middle' fill='%238fb4ff'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <noscript><style>#loader { display: none; }</style></noscript>
+</head>
+<body>
+  <canvas id="portrait" aria-label="An animated portrait drawn with ASCII characters"></canvas>
+
+  <!-- Shown only when no photo is embedded yet -->
+  <div id="welcome" hidden>
+    <h1>Arafat Bgmi Studio</h1>
+    <p class="lead">Animated ASCII Portrait</p>
+    <p>Turn any photo into a living, breathing portrait made of characters.<br />
+       Your photo stays on your computer: nothing is uploaded.</p>
+    <label class="button">Choose a photo<input id="picker" type="file" accept="image/*" hidden /></label>
+    <p class="small">or drop one anywhere on this page</p>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <footer id="brand">
+    <span class="brand-by">Created by Arafat Bgmi</span>
+    <a class="brand-link" href="https://www.facebook.com/profile.php?id=61594453285694"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Arafat Bgmi on Facebook (opens in a new tab)">Facebook</a>
+    <button class="brand-link" id="about-open" type="button" aria-haspopup="dialog">About</button>
+  </footer>
+
+  <div id="about" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+    <div class="about-card">
+      <button class="about-close" id="about-close" type="button" aria-label="Close About">&times;</button>
+      <h2 id="about-title">Arafat Bgmi Studio</h2>
+      <p class="about-tag">Personal creative studio</p>
+      <p>A living portrait made of glowing ASCII characters. It breathes, blinks and follows your
+         cursor, all drawn live in your browser.</p>
+      <div class="about-author">
+        <span class="about-avatar" aria-hidden="true">A</span>
+        <div>
+          <strong>Arafat Bgmi</strong>
+          <span>Creator and author</span>
+        </div>
+      </div>
+      <a class="about-fb" href="https://www.facebook.com/profile.php?id=61594453285694"
+         target="_blank" rel="noopener noreferrer">Visit Arafat on Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+      <p class="about-credit">Built on the open-source Animated ASCII Portrait project (MIT License).</p>
+    </div>
+  </div>
+
+  <!-- Intro loading screen: first thing visible, removed once the portrait is ready -->
+  <div id="loader" role="status" aria-live="polite">
+    <span class="sr-only">Loading Arafat Bgmi Studio</span>
+    <div class="ld-bloom"></div>
+    <div class="ld-ring"></div>
+    <i class="ld-corner tl"></i><i class="ld-corner tr"></i><i class="ld-corner bl"></i><i class="ld-corner br"></i>
+    <div class="ld-core">
+      <p class="ld-title" aria-hidden="true">
+        <span class="ld-word">ARAFAT</span> <span class="ld-word">BGMI</span> <span class="ld-word">STUDIO</span>
+      </p>
+      <p class="ld-sub" aria-hidden="true">PERSONAL CREATIVE STUDIO</p>
+      <div class="ld-progress" aria-hidden="true">
+        <div class="ld-track"><div class="ld-fill" id="ld-fill"></div></div>
+        <div class="ld-meta"><span id="ld-status">Preparing canvas</span><span id="ld-pct">0%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="studio.js"></script>
+  <script src="portrait.js"></script>
+  <!-- Your own photo + settings (created by tools/embed-photo.js, never committed) -->
+  <script src="my-portrait.js" onerror="this.remove()"></script>
+  <script src="animated-ascii.js"></script>
+</body>
+</html>
